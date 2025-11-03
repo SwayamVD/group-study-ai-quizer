@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Room - AI Study Room{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-plus-circle fa-3x text-primary mb-3"></i>
+                        <h3 class="card-title">Create Study Room</h3>
+                        <p class="text-muted">Start a new collaborative learning session</p>
+                    </div>
+                    
+                    <form method="post" id="createRoomForm">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="topic" class="form-label">Study Topic</label>
+                            <input type="text" class="form-control" id="topic" name="topic" 
+                                   placeholder="e.g., Python Programming, World History, Calculus..." required>
+                            <div class="form-text">
+                                Choose a topic for AI-generated quiz questions
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3" id="createBtn">
+                            <i class="fas fa-plus me-2"></i>Create Room
+                        </button>
+                        
+                        <div id="successMessage" class="alert alert-success d-none">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <span id="successText"></span>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center">
+                        <a href="{% url 'dashboard' %}" class="text-decoration-none">
+                            <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Card -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h6 class="card-title">
+                        <i class="fas fa-info-circle me-2 text-info"></i>How it works
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            You'll get a unique room code to share with friends
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Chat with your study group in real-time
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Start AI-generated quizzes on your chosen topic
+                        </li>
+                        <li>
+                            <i class="fas fa-check text-success me-2"></i>
+                            Compete on leaderboards and track progress
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

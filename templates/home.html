@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Study Room - Virtual Group Study with AI Quiz Master{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-brain me-3"></i>AI Study Room
+                </h1>
+                <p class="lead mb-4">
+                    Join virtual study rooms, chat with friends, and challenge yourself with AI-generated quizzes. 
+                    Learn together, compete together, grow together!
+                </p>
+                <div class="d-flex gap-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Get Started
+                        </a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-users fa-10x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold text-white mb-3">Why Choose AI Study Room?</h2>
+                <p class="lead text-white-50">Everything you need for collaborative learning</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-comments fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Real-time Chat</h5>
+                        <p class="card-text">
+                            Instant messaging in study rooms. Discuss topics, share ideas, and help each other learn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-robot fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">AI Quiz Master</h5>
+                        <p class="card-text">
+                            AI-powered quiz generation using Google Gemini. Get personalized questions on any topic.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Leaderboards</h5>
+                        <p class="card-text">
+                            Compete with friends and track your progress. See who's the quiz champion!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+                <p class="lead text-muted">Get started in 3 simple steps</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <span class="fs-2 fw-bold">1</span>
+                </div>
+                <h5>Create or Join Room</h5>
+                <p class="text-muted">Start a new study room or join existing ones with a room code.</p>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <span class="fs-2 fw-bold">2</span>
+                </div>
+                <h5>Chat & Collaborate</h5>
+                <p class="text-muted">Discuss topics with your study group in real-time chat.</p>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                    <span class="fs-2 fw-bold">3</span>
+                </div>
+                <h5>Take AI Quizzes</h5>
+                <p class="text-muted">Challenge yourself with AI-generated quizzes and compete on leaderboards.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

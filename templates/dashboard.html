@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AI Study Room{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="dashboard-title">Dashboard</h1>
+                    <p class="dashboard-subtitle">Welcome back, {{ user.username }}</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="action-buttons">
+                        <a href="{% url 'create_room' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Create Room
+                        </a>
+                        <a href="{% url 'join_room' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Join Room
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-content">
+        <div class="container">
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ user_rooms.count }}</h3>
+                            <p>Total Rooms</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ user_rooms|length|add:"-1"|add:"1" }}</h3>
+                            <p>Active Sessions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ user_rooms|length }}</h3>
+                            <p>Completed Quizzes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rooms Section -->
+            <div class="rooms-section">
+                <div class="section-header">
+                    <h2>Your Study Rooms</h2>
+                    {% if user_rooms %}
+                        <button id="clearAllRooms" class="btn btn-outline-danger btn-sm">
+                            <i class="fas fa-trash me-1"></i>Clear All Rooms
+                        </button>
+                    {% endif %}
+                </div>
+
+                {% if user_rooms %}
+                    <div class="rooms-grid">
+                        {% for room in user_rooms %}
+                            <div class="room-card">
+                                <div class="room-header">
+                                    <div class="room-status">
+                                        {% if room.quiz_completed %}
+                                            <span class="status-dot completed"></span>
+                                            <span class="status-text">Completed</span>
+                                        {% elif room.quiz_started %}
+                                            <span class="status-dot active"></span>
+                                            <span class="status-text">Active</span>
+                                        {% else %}
+                                            <span class="status-dot waiting"></span>
+                                            <span class="status-text">Waiting</span>
+                                        {% endif %}
+                                    </div>
+                                    {% if room.created_by == user %}
+                                        <span class="owner-badge">
+                                            <i class="fas fa-crown"></i>
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="room-content">
+                                    <h3 class="room-title">{{ room.topic }}</h3>
+                                    <div class="room-code">{{ room.room_code }}</div>
+                                    
+                                    <div class="room-meta">
+                                        <div class="meta-item">
+                                            <i class="fas fa-users"></i>
+                                            <span>{{ room.members.count }} member{{ room.members.count|pluralize }}</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i class="fas fa-clock"></i>
+                                            <span>{{ room.created_at|timesince }} ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="room-actions">
+                                    <a href="{% url 'room_detail' room.room_code %}" class="btn btn-primary w-100">
+                                        Enter Room
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <h3>No study rooms yet</h3>
+                        <p>Create your first room or join an existing one to get started with collaborative learning.</p>
+                        <div class="empty-actions">
+                            <a href="{% url 'create_room' %}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Create Room
+                            </a>
+                            <a href="{% url 'join_room' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-sign-in-alt me-2"></i>Join Room
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clear Rooms Modal -->
+<div class="modal fade" id="clearRoomsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Clear All Rooms</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to clear all your study rooms? This action cannot be undone.</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    This will delete all rooms you created or joined ({{ user_rooms.count }} room{{ user_rooms.count|pluralize }}).
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmClearRooms">
+                    <i class="fas fa-trash me-2"></i>Clear All Rooms
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const clearAllBtn = document.getElementById('clearAllRooms');
+    const confirmBtn = document.getElementById('confirmClearRooms');
+    const modal = new bootstrap.Modal(document.getElementById('clearRoomsModal'));
+
+    if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', function() {
+            modal.show();
+        });
+    }
+
+    if (confirmBtn) {
+        confirmBtn.addEventListener('click', function() {
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Clearing...';
+
+            fetch('{% url "clear_all_rooms" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    modal.hide();
+                    location.reload();
+                } else {
+                    alert('Error clearing rooms. Please try again.');
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = '<i class="fas fa-trash me-2"></i>Clear All Rooms';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error clearing rooms. Please try again.');
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = '<i class="fas fa-trash me-2"></i>Clear All Rooms';
+            });
+        });
+    }
+});
+</script>
+{% csrf_token %}
+{% endblock %}

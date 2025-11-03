@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Join Room - AI Study Room{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-sign-in-alt fa-3x text-primary mb-3"></i>
+                        <h3 class="card-title">Join Study Room</h3>
+                        <p class="text-muted">Enter a room code to join your study group</p>
+                    </div>
+                    
+                    <form method="post" id="joinRoomForm">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="room_code" class="form-label">Room Code</label>
+                            <input type="text" class="form-control text-center" id="room_code" name="room_code" 
+                                   placeholder="Enter 6-digit room code" maxlength="6" 
+                                   style="font-family: monospace; font-size: 1.2rem; letter-spacing: 0.2em;" required>
+                            <div class="form-text">
+                                Ask your friend for the room code they received when creating the room
+                            </div>
+                            <div id="errorMessage" class="text-danger small mt-2 d-none">
+                                <i class="fas fa-exclamation-circle me-1"></i>
+                                <span id="errorText"></span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3" id="joinBtn">
+                            <i class="fas fa-sign-in-alt me-2"></i>Join Room
+                        </button>
+                        
+                        <div id="successMessage" class="alert alert-success d-none">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <span id="successText"></span>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center">
+                        <a href="{% url 'dashboard' %}" class="text-decoration-none">
+                            <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Card -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h6 class="card-title">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>Tips
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-arrow-right text-muted me-2"></i>
+                            Room codes are 6 characters long (letters and numbers)
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-arrow-right text-muted me-2"></i>
+                            You can join multiple rooms and switch between them
+                        </li>
+                        <li>
+                            <i class="fas fa-arrow-right text-muted me-2"></i>
+                            Don't have a code? Ask a friend to create a room and share it with you
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-uppercase room code input
+document.getElementById('room_code').addEventListener('input', function(e) {
+    e.target.value = e.target.value.toUpperCase();
+});
+</script>
+{% endblock %}
